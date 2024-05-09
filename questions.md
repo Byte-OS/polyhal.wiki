@@ -1,0 +1,10 @@
+## 为什么需要 `polyhal::init` 函数，这个函数是做什么的？
+
+有些同学可能会感到疑惑，在进入我们定义的 `main` 函数之前是由 `polyhal` 进行的引导，为什么我们不在这个阶段就完成 `polyhal` 的初始化？其实是因为在 `polyhal` 中用到了一些 `alloc` 库的一些功能，且在 `polyhal` 映射页表的时候需要申请页来作为 `page-directory`。所以需要操作系统向 `polyhal` 提供相应的接口，也就是 `PageAlloc` 这个 `trait`。
+
+至于 `polyhal::init` 这个函数到底初始化了哪些东西，这个根据平台的差异会略有不同。但是基本上都包含了对于可用内存范围和一些 `polyhal` 中定义的变量的初始化。
+
+## PolyHAL 的多核支持的如何？该怎么使用？
+
+目前 `polyhal` 仅对 `riscv64` 平台进行了多核支持。在使用的时候需要在 `Cargo.toml` 里面标注使用 `polyhal` 的 `multicore` feature, 然后在需要启动多核的地方调用 `polyhal::MultiBoot::boot_all()` 就可以启动其他核心，请注意这个函数需要在 `polyhal::init` 之后调用。其他平台目前也有这个函数，但是暂时不会启动其他核心，会面会逐渐更新，也欢迎积极提交 pr。
+
