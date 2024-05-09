@@ -6,7 +6,7 @@ polyhal 使用一套接口支持多种架构的支持，文档地址: [https://b
 3. rcore-tutorial-with-hal-component: https://github.com/yfblock/rcore-tutorial-v3-with-hal-component. 含有多个分支。
 4. ByteOS: https://github.com/Byte-OS/byteos
 
-## polyhal 支持的架构
+## polyhal 支持的架构和开发板
 
 | arch | boards |
 | --- | --- |
