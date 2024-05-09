@@ -1,7 +1,7 @@
-[介绍](Home.md)
+[介绍](Home)
 
-[使用 polyhal-template 创建新项目](template-new.md)
+[使用 polyhal-template 创建新项目](template-new)
 
-[template 解析](template-解析.md)
+[template 解析](template-解析)
 
-[Questions](questions.md)
+[Questions](questions)
